@@ -1,14 +1,14 @@
 # V2 latest handoff
 Package reference: MEF-M1
-Checkpoint reference: 1
+Checkpoint reference: 2
 Original intent / constraints: Simple Android-first MeshCore Easy Flash; Heltec WiFi LoRa 32 V2, official upstream firmware, Windows later. Owner expects git pull then OPERATION CWAL without repeating intent. See README.md and ROADMAP.md.
-Significant progress / verified findings: Project documentation and CWAL bundles exist. Remote ICC bootstrap prepared; nodes partial because local overlay unknown. No application source or hardware test at baseline.
-Decisions and rationale: First inspect actual local development environment, then progressively elaborate next objective. No premature framework or dependency decisions.
-Relevant ICC/source references / changed paths: ICC/INDEX.md; ROADMAP.md M1; workflow/v2/tasks/M1.1.md.
-Test results / evidence / source and environment provenance: NOT_RUN; no local host access from GitHub preparation session.
-Unresolved issues: Actual local checkout/overlay, JDK, Android SDK, Gradle, ADB, phone and USB board unknown.
-Next exact safe action: On OPERATION CWAL, reconcile local Git and state per STATE.md, validate CURRENT, assign attempt ID, inspect local environment using M1.1. Do not install tools without authorization. Record evidence and checkpoint before advancing.
-Observed Git HEAD / local overlay / last verified remote checkpoint: Source baseline d197d59cd34067f2ee254283814f7d04e23fea55; local overlay UNKNOWN. This bootstrap's publication commit is a descendant; verify actual pulled HEAD and changed paths before executing.
-Latest unsuccessful attempt / reason / evidence: NONE.
-Split decision / parent-child references / preserved progress: NONE.
-Failure threshold / retry-or-split decision / rationale: default 3; no attempts yet.
+Significant progress / verified findings: M1.1 environment inventory complete and accepted (attempt M1.1-A1, PASS). Actual checkout: branch main, HEAD 72de9d739a466b2797f42068f396d7bcb6eb735b, shallow clone, clean working tree. No JDK, javac, Gradle, Kotlin, adb, sdkmanager or Android SDK directory is present. node 24 and python 3.13 exist; apt/curl/wget exist; unzip absent. Container is Debian 13 x86_64 with no /dev/bus/usb, so no phone or board can be attached here. Evidence recorded in workflow/v2/archive/M1.1.md.
+Decisions and rationale: Did not install any toolchain (installation needs owner approval). Did not promote M1.2 because the build environment location is an owner decision: this container has no USB passthrough for M1.3–M1.6 physical tests, so a local toolchain here may still not satisfy the milestone gate.
+Relevant ICC/source references / changed paths: workflow/v2/archive/M1.1.md (new, from tasks/M1.1.md); workflow/v2/handoff.md; workflow/v2/state.md. ICC/INDEX.md nodes remain PARTIAL/stale for development environment facts; ICC not updated because MAP maintenance was not authorized in M1.1.
+Test results / evidence / source and environment provenance: M1.1 diagnostics PASS (inventory only); build capability NOT_RUN. Environment: Debian GNU/Linux 13 (trixie), x86_64, kernel 6.8.0-1055-gke, host runtime-lideevsxaekbiwro-6884d4655f-6hrw9, isolated container, 25G disk free. Tested source revision is the documentation/state overlay at 72de9d7 plus uncommitted workflow records.
+Unresolved issues: Where the Android toolchain should be installed and which host will run M1.3–M1.6 with real USB hardware. JDK/SDK/Gradle versions unchosen. Whether the owner expects this container to build the APK or their own workstation.
+Next exact safe action: Owner decision required: (a) authorize JDK/Android SDK/Gradle installation in this container for M1.2 APK builds only, with physical M1.3+ moved to the owner's machine; or (b) direct M1.2+ to the owner's local environment and treat this repo as the shared source. Do not install tools or promote M1.2 before that decision.
+Observed Git HEAD / local overlay / last verified remote checkpoint: HEAD 72de9d739a466b2797f42068f396d7bcb6eb735b equals origin/main; local overlay = uncommitted workflow/v2 changes only; last verified remote checkpoint is the bootstrap commit 72de9d7. No commits or pushes made.
+Latest unsuccessful attempt / reason / evidence: NONE. M1.1-A1 PASS; package and per-task failure counts remain 0.
+Split decision / parent-child references / preserved progress: NONE. No split needed.
+Failure threshold / retry-or-split decision / rationale: default 3; no failed attempts, so no retry or split decision.
