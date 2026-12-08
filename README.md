@@ -7,7 +7,7 @@ An open-source, beginner-friendly firmware flasher for MeshCore devices on **Win
 ## Project identity
 
 - **Repository:** https://github.com/tamzrod/meshcore_easy_flash
-- **Platforms:** Windows (USB serial) and Android (USB OTG / USB serial; Type-C-to-Type-C where supported)
+- **Platforms:** Android first (USB OTG / USB serial; Type-C-to-Type-C where supported), Windows second (USB serial)
 - **Initial test device:** Heltec WiFi LoRa 32 V2 (ESP32 / SX1276), not Heltec V3 or a different Heltec V2 product
 - **Initial use case:** MeshCore repeater firmware
 - **Official upstream:** https://github.com/meshcore-dev/MeshCore
@@ -40,9 +40,11 @@ For example, the official `repeater-v1.19.0` upstream release publishes `Heltec_
 | Phase | Goal |
 | --- | --- |
 | 1 | Project identity, verified Heltec V2 compatibility map, upstream firmware discovery |
-| 2 | Windows USB serial detection, guided flashing and verification |
-| 3 | Android USB OTG serial flashing with permission handling and device compatibility tests |
+| 2 | Android USB OTG feasibility, firmware discovery, guided flashing and MVP APK |
+| 3 | Windows USB serial detection, guided flashing and verification |
 | 4 | Additional devices, roles, recovery and optional advanced settings |
+
+See [ROADMAP.md](ROADMAP.md) for the Android-first milestones and acceptance gates.
 
 ## Design principles
 
