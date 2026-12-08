@@ -1,67 +1,83 @@
-# Development roadmap — Android first
+# Development roadmap — Android first / CWAL V2
 
-## Target
+## Intent and constraints
 
-Flash official MeshCore firmware from an Android phone directly over USB OTG, without a PC. Initial board: Heltec WiFi LoRa 32 V2 (ESP32/SX1276). Initial preset: Repeater. Windows follows the Android MVP.
+Build a simple, beginner-friendly Android app that flashes official MeshCore firmware over USB OTG without a PC. Windows follows the Android MVP. Initial physical test board: Heltec WiFi LoRa 32 V2 (ESP32/SX1276); initial firmware role: Repeater.
 
-All milestones are planned, not completed. Version numbers are proposed integer milestones, not dates.
+This roadmap is a planning document, not execution authority or runtime state. All objectives below are planned and unpromoted. Product milestone IDs M1–M6 correspond to the original proposed V1–V6 product milestones; they are distinct from CWAL workflow version 2.
 
-| Milestone | Deliverable | Exit gate |
-|---|---|---|
-| V1 | Android USB proof of concept | Real phone enumerates board, obtains permission, opens serial and reads ESP32 ROM identity without writing flash |
-| V2 | Official firmware discovery and presets | Select exact Heltec V2 repeater release asset, download and validate image |
-| V3 | Android flashing engine | Flash a verified merged image, verify written data and demonstrate boot on real hardware |
-| V4 | Android MVP APK | Guided connect-to-flash workflow with recovery instructions; repeatable end-to-end tests |
-| V5 | Windows flasher | Equivalent preset and firmware policy, tested on the same board |
-| V6 | Expansion | Additional verified boards and firmware roles |
+## Development defaults
 
-## V1 — Android hardware feasibility (first priority)
+Prefer native Kotlin, Android Studio/Gradle, a simple single-screen UI (Compose if appropriate), Android USB Host API and a suitable USB serial library. These are reversible proposals, not fixed technology mandates. Choose the smallest working implementation. No backend, accounts, database or unnecessary abstractions. Keep USB transport, ESP protocol, firmware catalog/download, profiles and UI separate; use portable JSON profiles if useful. Produce a testable debug APK at each Android milestone where applicable. Document discoveries in concise, evidence-linked notes; the owner is learning Android development.
 
-- [ ] Create minimal Android application and debug APK. Proposed default: native Kotlin and Android USB Host API; select dependencies after reviewing compatibility and licenses.
-- [ ] Detect USB attach/detach, request permission, enumerate VID/PID and interfaces, and identify the actual serial bridge on the test board.
-- [ ] Open serial connection and test control lines; validate automatic ESP32 bootloader entry where supported and document manual PRG/RESET fallback.
-- [ ] Implement read-only ROM sync, chip identity and flash capacity query.
-- [ ] Distinguish chip identification from exact board identification; require manual board confirmation when ambiguous.
-- [ ] Test with actual phone and cable (OTG/host support, data cable, adequate power). No firmware writes in V1.
+## Ordered objectives
 
-## V2 — Firmware catalog and presets
+| ID | Objective | Depends on | Milestone exit evidence |
+|---|---|---|---|
+| M1 | Android USB feasibility | None | Real phone and Heltec V2: USB permission, serial connection, ROM identity and flash capacity; no flash writes |
+| M2 | Firmware catalog and preset | M1 | Exact upstream Heltec V2 repeater asset downloaded and validated; documented flash layout |
+| M3 | Android flash engine | M2 | Authorized real-board write, content verification, separate boot check and recovery evidence |
+| M4 | Android MVP | M3 | Repeatable phone-only workflow, debug APK, error-path tests and release candidate |
+| M5 | Windows | M4 | Same preset and verified flash workflow on Windows |
+| M6 | Expansion | M5, unless owner reprioritizes | Each added board/role has its own compatibility evidence and physical test |
 
-- [ ] Query https://api.github.com/repos/meshcore-dev/MeshCore/releases (handle pagination, rate limits, offline errors).
-- [ ] Map board + role to exact approved asset naming and image type. Initial preset: Heltec WiFi LoRa 32 V2 / Repeater.
-- [ ] Offer latest compatible stable release and optional older compatible versions; never assume the global latest release is a repeater release.
-- [ ] Download directly from upstream asset URLs; show version, asset, size and progress. Validate length, format and trusted digest when supplied; distinguish checksum verification from authenticity.
-- [ ] Confirm upstream flash layout, offsets and erase policy before enabling writes. Reject mismatched or ambiguous assets. Cache only completed validated downloads.
+### M1 — Android USB feasibility
 
-## V3 — Flashing and recovery
+Ordered candidate objectives (not executable tasks):
 
-- [ ] Evaluate a compatible Android ESP32 ROM flashing implementation or library; test sync, erase/write, retries, timeouts and verification against the actual board.
-- [ ] Explicitly confirm destructive operations; warn about settings and partitions. Do not default to full-chip erase unless required by the verified procedure.
-- [ ] Report real transfer progress; handle disconnect, permission loss and interrupted operations without claiming success.
-- [ ] Verify flashed content where supported, reset, then separately check boot using serial output or device behavior.
-- [ ] Demonstrate recovery after an interrupted flash on the test board.
+- M1.1 — Inspect development environment: JDK, Android SDK, Gradle, available tooling and build path. Identify gaps without installing software or accessing external systems beyond granted authority.
+- M1.2 — Build minimal diagnostic app and debug APK; record reproducible build command and artifact path.
+- M1.3 — Detect USB attach/detach, enumerate VID/PID/interfaces, request permission; show clear status.
+- M1.4 — Open serial transport, identify actual bridge, test control lines and document manual PRG/RESET fallback.
+- M1.5 — Read-only ESP32 ROM sync, chip identity and flash capacity. Distinguish chip from exact board identification; ask for board confirmation if ambiguous.
+- M1.6 — Owner-assisted phone/cable/board test and milestone evidence review. No erase or firmware writes anywhere in M1.
 
-## V4 — Android MVP
+### M2 — Firmware discovery and presets
 
-Single guided screen: Connect → Confirm device → Select preset/version → Download → Flash → Verify.
+- M2.1 — Discover official release metadata from https://api.github.com/repos/meshcore-dev/MeshCore/releases; handle pagination, rate limits and offline errors.
+- M2.2 — Map exact board/role/asset/image type; select compatible stable release, not global latest; optionally allow older compatible releases.
+- M2.3 — Download directly from official release asset URLs with progress; validate length, image format and trusted digest where supplied; distinguish checksum from authenticity. Cache only complete validated files.
+- M2.4 — Verify upstream image layout, offsets and erase policy; reject ambiguous or incompatible images. No writes until verified and separately authorized.
 
-- [ ] Clear status, progress, errors and expandable technical logs.
-- [ ] Keep flash session alive across supported UI lifecycle transitions; prevent concurrent flashing.
-- [ ] Test successful flash, wrong board/asset, offline download, denied USB permission, detach and retry.
-- [ ] Publish debug/test APK and then a signed release APK with release notes, supported hardware and limitations.
-- [ ] Acceptance: a user can install the APK and flash official Heltec V2 repeater firmware with only a supported Android phone and USB data cable, with no PC required.
+### M3 — Flash engine and recovery
 
-## V5 — Windows
+- M3.1 — Evaluate Android-compatible ESP32 flashing implementation/library and licenses; test protocol in isolation.
+- M3.2 — Implement bounded write workflow, confirmation, warnings, retries, timeouts and real progress. No automatic full-chip erase.
+- M3.3 — With explicit physical-device authorization, flash verified image; verify content where supported, reset and independently observe boot.
+- M3.4 — Test interruption/recovery on authorized test hardware; handle detach, permission loss and partial writes without false success.
 
-Reuse the device-profile schema, preset rules, release selection and validation tests. Choose Windows implementation after Android MVP; support USB serial detection, flash progress and recovery with equivalent safety behavior.
+### M4 — Android MVP
 
-## V6 — Expansion
+- M4.1 — Integrate Connect → Confirm device → Preset/version → Download → Flash → Verify; clear errors and expandable technical logs.
+- M4.2 — Handle supported UI lifecycle transitions and prevent concurrent flashing.
+- M4.3 — Test successful workflow and negative cases: wrong board/asset, offline, denied permission, detach and retry.
+- M4.4 — Produce release candidate APK, instructions, limitations and test evidence. Signed APK publication requires separate owner authorization; do not commit signing secrets.
+- Exit: user can flash official Heltec V2 repeater using a supported Android phone and USB data cable, without a PC.
 
-Add companion and room-server presets and other hardware only after board-specific image mapping and physical testing. No automatic assumption of support from chip family or USB VID/PID.
+### M5 — Windows
 
-## Architecture boundaries
+Select implementation after Android MVP. Reuse profile schema, release selection, validation fixtures and behavior contracts. Verify USB detection, writes, progress, boot and recovery on the same board.
 
-Keep UI, USB transport, ESP flashing protocol, firmware catalog/downloader, device profiles and verification/logging separate. Prefer a portable data-driven profile format (proposed JSON); share fixtures and behavioral contracts across platforms rather than forcing identical runtime code.
+### M6 — Expansion
 
-## Current blockers / unknowns
+Add Companion, Room Server and other devices through individually verified profiles and physical tests; never infer board support from chip family or VID/PID alone.
 
-Actual Android phone USB host support, Heltec V2 serial bridge and bootloader control behavior, compatible flashing library, verified upstream image offsets and real-device results remain untested. No dates or Android minimum OS version are committed until feasibility is established.
+## CWAL execution contract
+
+- Use root AGENTS.md and versions/v2/ROUTER.md. Planning and implementation follow PLAN.md, STATE.md and EXECUTE.md; do not change upstream CWAL rules.
+- Reconcile actual repository, branch, HEAD, local overlay and existing workflow state before authorized work. Use ICC only if available and verified; initialize/update it only with authority under MAP.md.
+- The roadmap is stable intent and dependency order. Runtime authority, CURRENT, queued objectives, status, checkpoints and counters belong only in workflow/v2/state.md. Latest progress belongs in workflow/v2/handoff.md; task/evidence records use CWAL paths and templates.
+- Elaborate only the next eligible objective into one bounded microtask when authorized. Define allowed paths, role, acceptance, tests, dependencies and expected evidence before implementation. Do not promote the whole roadmap or invent a fixed future task list.
+- Checkpoint after every significant discovery, decision, implementation slice, test result, blocker or transition. Record build command, exit status, APK path/hash where available, relevant source revision/overlay, environment and physical test evidence. Keep logs bounded; distinguish PASS, FAIL, NOT_RUN and unknown evidence.
+- Preserve independent verification boundaries. A build passing is not a physical USB test; successful transfer is not verified boot. Do not mark a milestone complete until its original gate is satisfied.
+- Default failure threshold 3 and maximum split depth 3 per CWAL. Record attempts and counters in authoritative state; split only meaningful unfinished work under PLAN.md; genuine external blockers stop immediately. Do not change thresholds without owner authority.
+- Local implementation/test delegation does not authorize commits, pushes, releases, deployment, physical firmware writes, destructive operations, secret access or independent self-certification. Ask only when material permission or evidence is missing.
+- If hardware is unavailable, record BLOCKED or NOT_RUN as applicable; do not manufacture a pass or bypass gates. Independently useful diagnostics may proceed only under CWAL rules.
+
+## First safe action
+
+When the owner authorizes implementation, reconcile state and elaborate M1.1 only using the official microtask template. Establish the local build environment before creating an app. If the owner instead invokes BLACK SHEEP WALL, follow MAP.md as a separate authorized operation.
+
+## Known unknowns
+
+Android phone USB host support, actual serial bridge, bootloader control, minimum Android OS, available SDK/toolchain, flashing library and upstream image offsets are unverified. No schedule, runtime state, package promotion or hardware test is implied by this roadmap.
