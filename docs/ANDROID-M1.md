@@ -18,6 +18,10 @@ export ANDROID_HOME=/path/to/android-sdk
 
 Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
 
+A prebuilt copy of the current debug build is committed at
+`dist/meshcore-easy-flash-0.1.0-m1-debug.apk` with `dist/SHA256SUMS`. It is a
+debug build for owner testing, not a release.
+
 Install on a phone with USB debugging enabled:
 
 ```sh
