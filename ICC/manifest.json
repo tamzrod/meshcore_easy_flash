@@ -1,0 +1,107 @@
+{
+  "format": "CWAL V2 ICC",
+  "repository": "tamzrod/meshcore_easy_flash",
+  "branch": "main",
+  "snapshot": {
+    "baseline": "d197d59cd34067f2ee254283814f7d04e23fea55",
+    "overlay": "unknown",
+    "boundary": "committed remote tree only; local checkout not inspected"
+  },
+  "root": "project",
+  "nodes": [
+    {
+      "id": "project",
+      "parent": null,
+      "children": [
+        "development",
+        "firmware",
+        "governance"
+      ],
+      "connectors": [],
+      "sources": [
+        "README.md",
+        "ROADMAP.md",
+        "AGENTS.md"
+      ],
+      "file": "ICC/context/project.md",
+      "state": {
+        "baseline": "d197d59cd34067f2ee254283814f7d04e23fea55",
+        "overlay": "unknown",
+        "validity": "partial",
+        "fingerprints": {}
+      }
+    },
+    {
+      "id": "development",
+      "parent": "project",
+      "children": [],
+      "connectors": [
+        {
+          "target": "firmware",
+          "relation": "M2 firmware validation precedes M3 write"
+        },
+        {
+          "target": "governance",
+          "relation": "execution and acceptance authority"
+        }
+      ],
+      "sources": [
+        "README.md",
+        "ROADMAP.md"
+      ],
+      "file": "ICC/context/development.md",
+      "state": {
+        "baseline": "d197d59cd34067f2ee254283814f7d04e23fea55",
+        "overlay": "unknown",
+        "validity": "partial",
+        "fingerprints": {}
+      }
+    },
+    {
+      "id": "firmware",
+      "parent": "project",
+      "children": [],
+      "connectors": [
+        {
+          "target": "development",
+          "relation": "catalog and validation constrain flash engine"
+        }
+      ],
+      "sources": [
+        "README.md",
+        "ROADMAP.md"
+      ],
+      "file": "ICC/context/firmware.md",
+      "state": {
+        "baseline": "d197d59cd34067f2ee254283814f7d04e23fea55",
+        "overlay": "unknown",
+        "validity": "partial",
+        "fingerprints": {}
+      }
+    },
+    {
+      "id": "governance",
+      "parent": "project",
+      "children": [],
+      "connectors": [],
+      "sources": [
+        "AGENTS.md",
+        "docs/CWAL-INSTALLATION.md",
+        "versions/v2/ROUTER.md",
+        "versions/v2/PLAN.md",
+        "versions/v2/STATE.md",
+        "versions/v2/EXECUTE.md",
+        "versions/v2/MAP.md",
+        "versions/v2/ICC/FORMAT.md",
+        "ROADMAP.md"
+      ],
+      "file": "ICC/context/governance.md",
+      "state": {
+        "baseline": "d197d59cd34067f2ee254283814f7d04e23fea55",
+        "overlay": "unknown",
+        "validity": "partial",
+        "fingerprints": {}
+      }
+    }
+  ]
+}
