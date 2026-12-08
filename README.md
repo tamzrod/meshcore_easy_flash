@@ -12,7 +12,7 @@ An open-source, beginner-friendly firmware flasher for MeshCore devices on **Win
 - **Initial use case:** MeshCore repeater firmware
 - **Official upstream:** https://github.com/meshcore-dev/MeshCore
 - **Firmware releases:** https://github.com/meshcore-dev/MeshCore/releases
-- **Status:** Project definition; flashing support has not yet been implemented or verified
+- **Status:** M1 diagnostic Android app (USB discovery and read-only ESP32 identity); firmware flashing is not implemented or verified. Build and test notes: [docs/ANDROID-M1.md](docs/ANDROID-M1.md).
 
 ## Intended user experience
 
